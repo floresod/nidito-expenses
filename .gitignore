@@ -6,3 +6,4 @@
 
 # ignore the data folder 
 data/
+.positai

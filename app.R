@@ -16,8 +16,8 @@ df_expenses <- read.csv(here("data",
                         )
 
 ## Categories 
-df_categories <- read.csv(here("data", 
-                               "df_categories.csv"
+df_categories <- readRDS(here("data", 
+                               "df_categories.rds"
                                )
                           )
 
@@ -62,7 +62,7 @@ ui <- fluidPage(
     )
     , fluidRow(
       column(12, 
-             plotlyOutput(outputId = "p_exp", 
+             plotOutput(outputId = "p_exp", 
                           width = "80%", 
                           height = "550px"
                           )
@@ -88,7 +88,7 @@ server <- function(input, output) {
   })
   
   # Create plot 
-    output$p_exp <- renderPlotly({
+    output$p_exp <- renderPlot({
       data <- sum_data()
       
       p <- ggplot(data, aes(x = YearMonth,
@@ -115,16 +115,11 @@ server <- function(input, output) {
         theme(panel.border = element_rect(colour = "black", fill = NA, linewidth = 0.8),
               axis.title = element_text(face = "bold", color = "black"), 
               axis.text = element_text(colour = "black"),
-              legend.position = "none"
+              legend.position = "none", 
+              title = element_text(face = "bold", color = "black")
         )
       
-      ggplotly(p) %>%
-        layout(
-          plot_bgcolor = 'white',
-          paper_bgcolor = 'white',
-          xaxis = list(showline = TRUE, linecolor = 'black', mirror = TRUE),
-          yaxis = list(showline = TRUE, linecolor = 'black', mirror = TRUE)
-        )
+      p
     })
 }
 
