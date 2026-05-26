@@ -1,10 +1,19 @@
-library(shiny)
-library(here)
-library(tidyverse)
-library(ggsci)
-library(plotly)
-library(scales)
-library(shinythemes)
+# library(shiny)
+# library(here)
+# library(tidyverse)
+# library(ggsci)
+# library(plotly)
+# library(scales)
+# library(shinythemes)
+
+pacman::p_load(shiny, 
+               here,
+               tidyverse, 
+               ggsci, 
+               plotly, 
+               scales,
+               shinythemes
+               )
 
 # load functions 
 source(here("functions.R"))
