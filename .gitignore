@@ -7,3 +7,9 @@
 # ignore the data folder 
 data/
 .positai
+
+
+# Ignore Rsconec
+
+rsconnect/
+

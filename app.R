@@ -40,13 +40,18 @@ df_categories <- df_categories %>%
   left_join(exp_budget) %>% 
   mutate(YearMonth = as.Date(YearMonth))
 
+# categories 
+categories <- df_categories$Category %>% 
+  unique()
+
 ########################
 #### User Interface ####
 ########################
 
 # Define UI for application that draws a histogram
 ui <- fluidPage(
-  # Theme 
+  
+  # Theme
   theme = shinytheme("cerulean"),
   
   # Application title
@@ -64,14 +69,7 @@ ui <- fluidPage(
           selectInput(
             inputId = "category",
             label = "Category",
-            choices = c(
-              "Groceries", "Alcohol", "Gas",
-              "FastFood & Restaurants", "Shopping",
-              "Entertainment", "Phone&Internet",
-              "Subscriptions", "Home",
-              "Transportation", "Car",
-              "Immigration", "Vacation", "Other"
-            ),
+            choices = categories,
             selected = "Groceries"
           )
         )
@@ -105,9 +103,9 @@ ui <- fluidPage(
       )
     )
     
-  )
-)
-
+  )  # closes tabsetPanel
+  
+)  # closes fluidPage
 
 ################
 #### Server ####
